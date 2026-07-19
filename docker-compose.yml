@@ -1,0 +1,21 @@
+services:
+  web:
+    image: node:18-alpine
+    command: sh -c "npm install express mongodb && node app.js"
+    ports:
+      - "8080:3000"
+    volumes:
+      - .:/app
+    working_dir: /app
+    depends_on:
+      - database
+
+  database:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
